@@ -1,0 +1,25 @@
+# Licensed data: never commit
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets and local settings
+.env
+*.key
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Spreadsheets exported from data terminals
+*.xlsx
+*.xls

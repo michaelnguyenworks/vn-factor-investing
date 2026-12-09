@@ -1,0 +1,8 @@
+pandas
+numpy
+scipy
+statsmodels
+matplotlib
+openpyxl
+pyarrow
+jupyterlab
