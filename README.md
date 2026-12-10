@@ -33,5 +33,10 @@ Prices and fundamentals come from a licensed provider and are **not** included
 in this repository. See `data/README.md` for what to place where and how the
 data was checked.
 
+Raw and processed data are not included in this repository. Price histories were
+exported from LSEG Workspace under a licence that does not permit redistribution.
+Place your own monthly Price History exports (Adjusted Data on) in data/raw/
+and run the scripts in src/ to reproduce the analysis.
+
 ## Status
 Work in progress. Findings and limitations will be documented in `report/`.
