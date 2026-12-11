@@ -30,9 +30,13 @@ def load_one(path) -> pd.DataFrame:
     ws = openpyxl.load_workbook(path, data_only=True).worksheets[0]
     rows = list(ws.iter_rows(values_only=True))
 
-    ticker = next(
-        str(r[0]).split()[0] for r in rows if r[0] and str(r[0]).split()[0].endswith(".HM")
+    first_tokens = [str(r[0]).split()[0] for r in rows if r[0] and str(r[0]).split()]
+    # HOSE stocks end in ".HM". An index RIC starts with a dot (e.g. ".VNI").
+    ticker = next((t for t in first_tokens if t.endswith(".HM")), None) or next(
+        (t for t in first_tokens if t.startswith(".") and t[1:].isalnum()), None
     )
+    if ticker is None:
+        raise ValueError(f"No ticker (.HM stock or .INDEX) found in {path}")
     header_idx = next(i for i, r in enumerate(rows) if r[0] == "Exchange Date")
     header = [c for c in rows[header_idx] if c]
 
