@@ -1,14 +1,14 @@
 # Vietnam Factor Investing
 
 ## Research question
-Do well-known equity factors (momentum, value, size, low volatility)
+Do well-known equity factors (momentum, reversal, low volatility, illiquidity)
 generate risk-adjusted returns on Vietnam's stock market after
 accounting for transaction costs and liquidity constraints?
 
 ## Approach
 - Build factor signals using only information available at each rebalance date
-- Form quintile portfolios (equal- and value-weighted) and long-short spreads
-- Test alpha with CAPM and a Fama-French-style multi-factor regression
+- Form equal-weighted quintile portfolios and long-short spreads (value-weighting is future work)
+- Test alpha with market-model regressions (equal-weight market and total-return index, net of a risk-free proxy) and with regressions on the other factors
 - Stress-test results: sub-periods, liquidity filters, transaction costs
 
 ## Repository layout
@@ -39,4 +39,22 @@ Place your own monthly Price History exports (Adjusted Data on) in data/raw/
 and run the scripts in src/ to reproduce the analysis.
 
 ## Status
-Work in progress. Findings and limitations will be documented in `report/`.
+Work in progress (updated December 2026).
+
+Done
+- [x] Monthly panel with eligibility rules that avoid look-ahead (history, last-month trading, liquidity)
+- [x] Four price-based factors: 12-1 momentum, 1-month reversal, low volatility, illiquidity
+- [x] Quintile portfolios and long-short spreads with Newey-West t-statistics
+- [x] Transaction costs and turnover, sub-periods, Sharpe ratios
+- [x] Alpha against an equal-weight market and a total-return index, in excess of a risk-free proxy
+- [x] Parameter sensitivity checks and multi-factor regressions
+
+Not done yet
+- [ ] Size and value factors (need historical market capitalisation and book value on a basis free of dividend adjustment)
+- [ ] Delisted stocks (survivorship bias is disclosed, not removed)
+- [ ] Final report in `report/`
+
+Provisional result: over the 95-month sample, none of the four factors shows stable,
+statistically significant alpha after costs. The sample is short, so this is weak evidence
+of absence, not proof of absence. Details and limitations will be in `report/`.
+

@@ -14,8 +14,8 @@ Reading: if alpha shrinks toward zero once the other factors are included, the
 factor is (partly) a repackaging of them. ILLQ is a liquidity/size proxy; the
 real size factor and value need market cap and book value (not loaded yet).
 
-Optional benchmark: if data/raw/benchmark/vnalltri_monthly.xlsx exists (the
-VN-All-Share TOTAL-RETURN index, RIC .VNALLTRI), alpha vs it is also shown.
+Optional benchmark: if data/raw/benchmark/tr_index_monthly.xlsx exists (a Vietnam TOTAL-RETURN
+index, RIC .TRXFLDVNT), alpha vs it is also shown.
 """
 import sys
 from pathlib import Path
@@ -30,7 +30,7 @@ from robustness import BENCH_DIR, load_benchmarks  # noqa: E402
 
 NAMES = {"mom_12_1": "MOM", "rev_1m": "REV", "lowvol_12m": "LVOL", "illiq_6m": "ILLQ"}
 Q_PATH = Path("data/processed/full/quintile_returns.csv")
-TR_PATH = BENCH_DIR / "vnalltri_monthly.xlsx"
+TR_PATH = BENCH_DIR / "tr_index_monthly.xlsx"
 
 
 def fit(y: pd.Series, X: pd.DataFrame):
@@ -80,12 +80,12 @@ def main():
         t = load_one(TR_PATH)
         t["date"] = pd.to_datetime(t["date"]) + pd.offsets.MonthEnd(0)
         tr = (t.set_index("date").sort_index()["close"].pct_change() - rf).rename("TR").reindex(first.index)
-        print("\nC. Q5 alpha vs VN-All-Share TOTAL-RETURN index (excess of rf)")
+        print("\nC. Q5 alpha vs Vietnam TOTAL-RETURN index .TRXFLDVNT (excess of rf)")
         for n in ls:
             res, k = fit(top[n], tr.to_frame())
             print(f"  {n:<5s} " + fmt(res, ["TR"]) + f"   n={k}")
     else:
-        print("\nC. (skipped: data/raw/benchmark/vnalltri_monthly.xlsx not found)")
+        print("\nC. (skipped: data/raw/benchmark/tr_index_monthly.xlsx not found)")
 
     print("\nNOTE: 95 monthly observations and up to 4 regressors: t-stats are noisy; "
           "ILLQ is only a proxy for size; value and true size are still missing.")
