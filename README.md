@@ -52,7 +52,7 @@ Done
 Not done yet
 - [ ] Size and value factors (need historical market capitalisation and book value on a basis free of dividend adjustment)
 - [ ] Delisted stocks (survivorship bias is disclosed, not removed)
-- [ ] Final report in `report/`
+- [x] Final report in `report/` (LaTeX source and PDF)
 
 Provisional result: over the 95-month sample, none of the four factors shows stable,
 statistically significant alpha after costs. The sample is short, so this is weak evidence

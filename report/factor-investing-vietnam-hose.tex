@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Factor Investing on Vietnam Equities:\\Evidence from HOSE}
+\author{Huy Duc Anh Nguyen (Michael)\\University of Sydney}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+None of four classic factors (momentum, short-term reversal, low volatility, illiquidity) shows stable, statistically significant risk-adjusted returns after transaction costs on Ho Chi Minh Stock Exchange (HOSE) equities from 2019 to 2026. This is weak evidence of absence, not proof of absence: with 95 monthly observations, a long-short spread needs roughly 1.2\% per month to reach $t=2$. The only apparent effect, illiquidity, is concentrated in 2019--2022 and in the least-liquid stocks, and is likely a paper premium that is hard to trade. Size and value tests are pending.
+\end{abstract}
+
+\section{Question and data}
+The question is whether well-known equity factors earn risk-adjusted returns on HOSE after transaction costs and liquidity constraints, over 95 months between 2019 and 2026.
+
+\paragraph{Data.} Monthly adjusted prices, volume and turnover for HOSE stocks come from LSEG Workspace (Price History, Adjusted Data on). Close prices are adjusted for cash dividends and bonus shares, so returns behave like total returns. Volume is adjusted only for share-count changes, and turnover is raw VND value traded. Benchmarks are the VN-Index (a price index, no dividends), the FR Vietnam Total Return Index (120 monthly observations) and a rolling one-year benchmark bond yield as the risk-free proxy.
+
+\paragraph{Panel rules.}
+\begin{itemize}
+  \item Returns are calculated only when both month-end closes exist, on a full calendar reindex.
+  \item A stock-month counts as traded if volume and turnover are both above zero.
+  \item Liquidity is the 6-month median turnover.
+  \item A stock is eligible in a month if it has at least 24 valid returns, traded last month, is not in the bottom 20\% of liquidity, and has a return that month.
+  \item Months with returns above 40\% are flagged, not dropped. Returns are winsorised at the 1st and 99th percentile within each month.
+\end{itemize}
+
+\paragraph{Primary benchmark.} The equal-weighted portfolio of all eligible stocks (EW\_all) earns a 15.6\% CAGR, against 8.1\% for the VN-Index. Most of that gap comes from equal weighting, survivorship and composition rather than from any factor, so EW\_all is the main benchmark and the other two are secondary references.
+
+\section{Method}
+Every signal uses information up to the end of month $t-1$ to form the portfolio held in month $t$, so there is no look-ahead in the signals.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Factor & Signal & Top group (Q5) holds \\
+\midrule
+Momentum & Return from $t-13$ to $t-2$ (12-1) & Past winners \\
+Short-term reversal & $-$ last month's return & Last month's losers \\
+Low volatility & $-$ std.\ dev.\ of last 12 monthly returns & Calmest stocks \\
+Illiquidity & $-\log$ of 6-month median turnover & Least-traded stocks \\
+\bottomrule
+\end{tabular}
+\caption{Factor signals.}
+\end{table}
+
+Each month eligible stocks are cut into five groups, equal-weighted and held one month. Q5 is the group the factor expects to do best and Q1 the worst. The long-short spread $\mathrm{LS}=\mathrm{Q5}-\mathrm{Q1}$ is theoretical, because shorting is impractical on HOSE. Q5 on its own is the investable long-only portfolio.
+
+\paragraph{Performance measures.} Alpha is the intercept of the regression
+\begin{equation}
+  r_{p,t}-r_{f,t} \;=\; \alpha_p + \beta_p\,(r_{m,t}-r_{f,t}) + \varepsilon_{p,t},
+\end{equation}
+where $m$ is EW\_all and $r_f$ the risk-free proxy; monthly $\alpha$ is annualised by multiplying by 12. The Sharpe ratio is annualised mean excess return divided by annualised volatility. Standard errors are Newey-West (HAC) with 3 lags.
+
+\paragraph{Transaction costs (assumptions).} Buying costs 0.15\% and selling 0.25\% (0.15\% brokerage plus 0.10\% sales tax). These rates are assumptions and have not been checked against current exchange schedules. Turnover is measured at month-end rebalancing and ignores intra-month drift, borrowing costs and price impact. Net LS return equals gross LS minus the trading cost of the Q5 leg and of the Q1 leg.
+
+\paragraph{Power.} The standard error of a monthly LS mean is about 0.6\%, so a spread of about 1.2\% per month is needed for $t=2$. With 24 alpha $t$-statistics, one or two readings beyond $|t|=2$ are expected by chance alone.
+
+\section{Results}
+No factor's long-only top group (Q5) beats the equal-weighted market by a statistically significant margin, and only illiquidity and low volatility keep a positive alpha after costs.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Q5 alpha gross} & Q5 & \multicolumn{2}{c}{Q5 alpha net} & \multicolumn{2}{c}{LS mean} \\
+\cmidrule(lr){2-3}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Factor & \%/yr & $t$ & Sharpe & \%/yr & $t$ & \%/mo & $t$ \\
+\midrule
+Momentum            & $-0.1$ & $-0.02$ & 0.54 & n/r    & n/r    & $+0.02$ & $0.02$ \\
+Short-term reversal & $-5.5$ & $-1.52$ & 0.39 & $-9.6$ & $-2.64$ & $-0.45$ & $-0.79$ \\
+Low volatility      & $+1.8$ & $+0.61$ & 0.62 & $+0.9$ & $+0.30$ & $-0.80$ & $-1.23$ \\
+Illiquidity         & $+4.4$ & $+1.46$ & 0.72 & $+3.2$ & $+1.07$ & $+0.77$ & $+1.33$ \\
+\bottomrule
+\end{tabular}
+\caption{Top-group (Q5) alpha against EW\_all, Sharpe ratio and long-short mean. EW\_all Sharpe is 0.59. $t$-statistics are Newey-West with 3 lags; n/r = not recorded in this write-up.}
+\end{table}
+
+\paragraph{Momentum} shows nothing: the long-short spread is $+0.02\%$ a month ($t=0.02$) and top-group alpha is zero.
+
+\paragraph{Short-term reversal} has the wrong sign. It trades about 81\% of the portfolio each month, which cuts its CAGR from 10.0\% to 5.8\% and turns the net alpha to $-9.6\%$ a year ($t=-2.64$). The one individually significant quintile alpha in the study (reversal Q2, $+5.1\%$ a year, $t=+2.10$) is consistent with chance, given 24 tests.
+
+\paragraph{Low volatility} has a positive Q5 alpha of $+1.8\%$ and a Sharpe of 0.62, above the market's 0.59, but the top group has a market beta of only 0.58 and the long-short spread is negative ($-0.80\%$ a month). The long-short spread has a beta of $-0.72$ and a correlation of $-0.76$ with the market.
+
+\paragraph{Illiquidity} is the strongest result: a long-short spread of about $+10\%$ a year ($t=1.55$) and a top-group Sharpe of 0.72. It is not statistically significant at conventional levels.
+
+\section{Robustness}
+The null results for momentum, reversal and low volatility survive every variation tried, while the illiquidity result depends on which stocks are kept.
+
+\paragraph{Sensitivity (long-short mean per month, Newey-West $t$).} One change at a time: 3 or 10 groups instead of 5; no liquidity filter or a 40\% filter; minimum history of 24 or 36 months; dropping 2020 or only February--June 2020; winsorised returns; and alternative windows (momentum 6-1 and 9-1, volatility 6 and 24 months, illiquidity 3 and 12 months).
+\begin{itemize}
+  \item Momentum: base $+0.02\%$ ($t=0.02$); the 6-1 window gives $+0.61\%$ ($t=1.03$); other variants are near zero.
+  \item Reversal: base $-0.45\%$ ($t=-0.79$); every variant is negative and insignificant.
+  \item Low volatility: base $-0.80\%$ ($t=-1.23$); variants range from $-0.20\%$ to $-1.34\%$, all insignificant.
+  \item Illiquidity: base $+0.77\%$ ($t=1.33$). With no liquidity filter it rises to $+1.16\%$ ($t=2.98$). A 40\% filter gives $+0.81\%$ ($t=1.22$), dropping 2020 gives $+0.47\%$ ($t=0.76$), and dropping February--June 2020 gives $+0.55\%$ ($t=0.95$).
+\end{itemize}
+The illiquidity premium therefore lives mostly in the least-liquid names, which are the hardest to trade and carry the largest price impact. This pattern fits a paper premium.
+
+\paragraph{Sub-periods.} The illiquidity long-short spread earns $+1.91\%$ a month ($t=+2.25$) in 2019--2022 and $-0.40\%$ ($t=-0.63$) in 2023--2026, so the effect is not stable over time.
+
+\paragraph{Do the factors explain each other?} Regressing each long-short spread on the other three plus the market leaves the alphas insignificant (per year): momentum $-0.9\%$ ($t=-0.10$), reversal $-6.6\%$ ($t=-1.00$), low volatility $+3.8\%$ ($t=+0.67$), illiquidity $+9.8\%$ ($t=+1.54$). Top-group alphas after controlling for the other spreads are $-0.9\%$ ($t=-0.21$), $-4.2\%$ ($t=-1.14$), $+1.6\%$ ($t=+0.54$) and $+4.2\%$ ($t=+1.45$) for the same four factors.
+
+\paragraph{Benchmark choice.} Against the FR Vietnam Total Return Index, top-group alphas are momentum $+4.3\%$ ($t=0.71$), reversal $-0.8\%$ ($t=-0.14$), low volatility $+3.4\%$ ($t=1.08$) and illiquidity $+9.1\%$ ($t=1.37$), all excess of the risk-free rate. These are 4--5 points higher than against EW\_all for portfolios with a beta near one, which reflects the equal-weight, survivorship and composition gap described in Section~1 and not a factor effect. Against the price-only VN-Index the inflation is larger (momentum Q5 $+7.7\%$, illiquidity Q5 $+11.8\%$).
+
+\section{Limitations and biases}
+Several biases probably flatter the equal-weighted market and could change factor results in either direction, so the findings should be read as provisional.
+\begin{itemize}
+  \item \textbf{Survivorship.} The universe is the current HOSE list, so delisted stocks are missing.
+  \item \textbf{Look-ahead in selection.} Current average daily traded value of at least USD 100,000 decided which stocks to download. Stocks that transferred between exchanges create a further selection effect, and the pilot stocks were picked with hindsight.
+  \item \textbf{Short sample.} 95 months give low power: a spread under about 1.2\% a month cannot be told apart from zero.
+  \item \textbf{Market frictions.} Daily price limits of 7\% and thin trading distort monthly returns. Costs are assumed, borrowing costs and price impact are ignored, and shorting is impractical, so long-short numbers are theoretical.
+  \item \textbf{Benchmarks.} The risk-free proxy is a rolling benchmark bond yield. The VN-Index is a price index without dividends. Equal weighting tilts the portfolios toward small caps.
+  \item \textbf{Scope.} Size and value tests are pending: they need historical market capitalisation and book value free of dividend adjustment. The illiquidity factor is only a rough proxy for size and liquidity effects. Valuation data from LSEG is adjusted for dividends up to the export date, which understates historical market capitalisation and price-to-book for later dividend payers, so it was set aside.
+  \item \textbf{Multiple testing.} With 24 alpha $t$-statistics, one or two readings beyond $|t|=2$ are expected by chance.
+\end{itemize}
+
+\section{Conclusion and next steps}
+On HOSE between 2019 and 2026, momentum, short-term reversal and low volatility show no reliable risk-adjusted return after costs, and the apparent illiquidity premium is neither statistically significant nor practical to trade. Equal-weighted exposure to the market itself (15.6\% CAGR) explains far more of the returns than any factor.
+
+The honest reading is a careful null with limited power, not a proof that factors do not exist in Vietnam. A longer history and a survivorship-free universe could change the answer.
+
+\paragraph{Next steps.}
+\begin{enumerate}
+  \item Test size and value using market capitalisation and book value free of dividend adjustment.
+  \item Add delisted stocks to remove survivorship bias.
+  \item Add value-weighted portfolios as a check on small-cap dominance.
+  \item Verify transaction cost assumptions against current exchange and broker schedules.
+  \item Extend the history before 2019 and cross-check prices against a second source.
+\end{enumerate}
+
+\appendix
+\section{Reproducibility}
+The code is in the repository \texttt{vn-factor-investing}; the licensed LSEG data is not included, so users place their own monthly Price History exports (Adjusted Data on) in the raw data folder and run the scripts.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Script & Purpose \\
+\midrule
+\texttt{load\_price\_history.py} & Reads LSEG monthly exports \\
+\texttt{build\_panel.py} & Builds the monthly panel and eligibility flags \\
+\texttt{factors\_quintiles.py} & Computes signals, quintile returns, costs \\
+\texttt{robustness.py} & Alphas, Sharpe ratios, sub-periods, benchmarks \\
+\texttt{sensitivity.py} & One-change sensitivity per factor \\
+\texttt{multifactor.py} & Regressions on other factors and the total-return index \\
+\texttt{load\_riskfree.py} & Loads the risk-free proxy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
