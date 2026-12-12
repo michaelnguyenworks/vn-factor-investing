@@ -58,3 +58,11 @@ Provisional result: over the 95-month sample, none of the four factors shows sta
 statistically significant alpha after costs. The sample is short, so this is weak evidence
 of absence, not proof of absence. Details and limitations will be in `report/`.
 
+## Report
+
+Full write-up: [`report/factor-investing-vietnam-hose.pdf`](report/factor-investing-vietnam-hose.pdf)
+
+**Headline result.** None of four factors (momentum, short-term reversal, low volatility, illiquidity) shows stable, statistically significant risk-adjusted returns after assumed transaction costs on HOSE equities, 2019-2026 (95 months). This is weak evidence of absence, not proof of absence: a long-short spread needs about 1.2% per month to reach t = 2.
+
+**Scope.** Size and value tests are pending (they need historical market capitalisation and book value free of dividend adjustment). Transaction costs (0.15% buy, 0.25% sell) are assumptions, not verified fees. Known biases: survivorship, selection of the download universe, short sample.
+
